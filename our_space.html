@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Our Space</title>
+    <title>Our Space — Sanuka &amp; Pabasara</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -100,6 +100,11 @@
             display: none !important;
             visibility: hidden !important;
             opacity: 0 !important;
+        }
+        body.intro-active .music-player,
+        body.intro-active #musicPlayHint,
+        body.intro-active #backToTop {
+            display: none !important;
         }
 
         h1, h2, h3, h4, .serif {
@@ -380,8 +385,29 @@
            3B. FIVE-STAGE MEMORY PASSWORD JOURNEY
            ========================================================= */
         .journey-card {
-            max-width: 520px;
-            padding: 34px 26px;
+            max-width: 480px;
+            max-height: calc(100dvh - 32px);
+            overflow-y: auto;
+            padding: 22px 22px;
+        }
+        .journey-card .gate-emblem {
+            font-size: 2rem;
+            margin-bottom: 4px;
+        }
+        .journey-card .gate-title {
+            font-size: clamp(1.75rem, 4.5vw, 2.3rem);
+            margin-bottom: 2px;
+        }
+        .journey-card .gate-names {
+            font-size: 1.25rem;
+            margin-bottom: 10px;
+        }
+        .journey-card .gate-note {
+            margin-top: 8px;
+            font-size: 0.68rem;
+        }
+        .journey-progress {
+            margin-bottom: 12px;
         }
         .journey-progress {
             margin-bottom: 20px;
@@ -425,10 +451,10 @@
         }
         .journey-question {
             font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: clamp(1.55rem, 3.8vw, 2.05rem);
+            font-size: clamp(1.3rem, 3.2vw, 1.65rem);
             color: #ffe8ee;
-            margin-bottom: 14px;
-            line-height: 1.22;
+            margin-bottom: 8px;
+            line-height: 1.15;
         }
         .journey-text-input {
             width: 100%;
@@ -452,30 +478,30 @@
         .journey-calendar {
             background: rgba(12, 16, 32, 0.55);
             border: 1px solid rgba(255, 206, 218, 0.25);
-            border-radius: 18px;
-            padding: 14px;
-            margin-top: 6px;
+            border-radius: 16px;
+            padding: 10px 12px;
+            margin-top: 4px;
         }
         .journey-cal-nav {
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 8px;
-            margin-bottom: 10px;
+            margin-bottom: 6px;
         }
         .journey-cal-month {
             font-family: 'Cormorant Garamond', Georgia, serif;
-            font-size: 1.25rem;
+            font-size: 1.1rem;
             color: #ffe8ee;
             font-weight: 600;
         }
         .journey-cal-btn {
-            padding: 6px 12px;
+            padding: 4px 10px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 206, 218, 0.28);
             color: #ffe8ee;
-            font-size: 0.82rem;
+            font-size: 0.78rem;
             transition: background 0.2s, border-color 0.2s;
         }
         .journey-cal-btn:hover {
@@ -486,24 +512,25 @@
         .journey-cal-days {
             display: grid;
             grid-template-columns: repeat(7, 1fr);
-            gap: 5px;
+            gap: 3px;
             text-align: center;
         }
         .journey-cal-weekdays div {
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
+            letter-spacing: 0.06em;
             color: rgba(255, 224, 232, 0.65);
-            padding-bottom: 4px;
+            padding-bottom: 2px;
         }
         .journey-cal-day {
-            aspect-ratio: 1;
-            min-height: 36px;
-            border-radius: 10px;
+            aspect-ratio: auto;
+            height: 30px;
+            min-height: 0;
+            border-radius: 8px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.88rem;
+            font-size: 0.82rem;
             background: rgba(255, 255, 255, 0.06);
             border: 1px solid transparent;
             color: #fff6f4;
@@ -525,16 +552,16 @@
             box-shadow: 0 0 14px rgba(243, 200, 123, 0.55);
         }
         .journey-selected-label {
-            margin-top: 10px;
-            font-size: 0.82rem;
+            margin-top: 6px;
+            font-size: 0.78rem;
             color: rgba(255, 232, 238, 0.82);
         }
         .journey-feedback {
-            min-height: 24px;
-            margin-top: 12px;
-            font-size: 0.88rem;
+            min-height: 18px;
+            margin-top: 6px;
+            font-size: 0.84rem;
             border-radius: 10px;
-            padding: 4px 8px;
+            padding: 2px 6px;
             transition: opacity 0.25s ease;
         }
         .journey-feedback.error {
@@ -547,7 +574,15 @@
         .journey-actions {
             display: flex;
             gap: 10px;
-            margin-top: 14px;
+            margin-top: 8px;
+        }
+        .journey-card .btn {
+            padding: 10px 18px;
+        }
+        .journey-card .gate-hint {
+            margin-top: 10px;
+            padding: 8px 12px;
+            font-size: 0.8rem;
         }
         .journey-unlock-banner {
             padding: 18px 10px;
@@ -558,6 +593,188 @@
             display: inline-block;
             animation: gentlePulse 1.3s ease-in-out infinite;
             margin-bottom: 10px;
+        }
+
+        /* =========================================================
+           3C. FULLSCREEN EDM MUSIC INTRODUCTION WRAPPER
+           ========================================================= */
+        #musicIntroWrapper {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 9980;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(20px, 5vw, 48px);
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            background:
+                radial-gradient(circle at 20% 24%, rgba(235, 137, 162, 0.26), transparent 44%),
+                radial-gradient(circle at 82% 74%, rgba(226, 193, 127, 0.22), transparent 48%),
+                radial-gradient(circle at 50% 50%, rgba(76, 36, 118, 0.34), transparent 64%),
+                linear-gradient(155deg, #060813 0%, #120c24 48%, #07050f 100%);
+            transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), transform 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+        }
+        #musicIntroWrapper.active {
+            display: flex;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+        }
+        #musicIntroWrapper.fading-out {
+            opacity: 0;
+            transform: scale(1.04);
+            pointer-events: none;
+        }
+        .intro-aurora {
+            position: absolute;
+            inset: -25%;
+            background:
+                conic-gradient(from 120deg at 50% 50%, rgba(235, 137, 162, 0.14), rgba(139, 92, 246, 0.12), rgba(226, 193, 127, 0.16), rgba(235, 137, 162, 0.14));
+            filter: blur(80px);
+            animation: introAuroraSpin 24s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes introAuroraSpin {
+            0% { transform: rotate(0deg) scale(1); }
+            50% { transform: rotate(180deg) scale(1.12); }
+            100% { transform: rotate(360deg) scale(1); }
+        }
+        .intro-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 820px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: clamp(20px, 4vh, 38px);
+        }
+        .intro-banner {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 1.2s ease, transform 1.2s ease;
+        }
+        #musicIntroWrapper.active .intro-banner {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #musicIntroWrapper.fading-out .intro-banner {
+            opacity: 0;
+            transform: translateY(-14px);
+        }
+        .intro-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.76rem;
+            letter-spacing: 0.24em;
+            text-transform: uppercase;
+            color: #f3d28c;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        #introSongTitle {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(3.4rem, 10vw, 6.4rem);
+            font-weight: 700;
+            line-height: 1.02;
+            color: #fff6f9;
+            text-shadow:
+                0 0 28px rgba(235, 137, 162, 0.55),
+                0 0 64px rgba(226, 193, 127, 0.34);
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+        }
+        #introArtist {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1rem, 2.5vw, 1.35rem);
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+            color: rgba(248, 224, 212, 0.86);
+            font-weight: 500;
+        }
+        .intro-visualizer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 5px;
+            height: 36px;
+            margin: 18px auto 0;
+        }
+        .intro-wave-bar {
+            width: 4px;
+            height: 8px;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #f5d38e 0%, #eb89a2 100%);
+            box-shadow: 0 0 12px rgba(235, 137, 162, 0.55);
+            animation: introWave 1.15s ease-in-out infinite;
+            animation-delay: calc(var(--i, 0) * 0.09s);
+        }
+        #musicIntroWrapper.paused .intro-wave-bar {
+            animation-play-state: paused;
+            height: 6px;
+            opacity: 0.45;
+        }
+        @keyframes introWave {
+            0%, 100% { height: 7px; opacity: 0.55; }
+            50% { height: 34px; opacity: 1; }
+        }
+        .intro-lyrics-stage {
+            min-height: clamp(110px, 18vh, 170px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            padding: 0 12px;
+        }
+        #introLyrics {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: clamp(1.65rem, 4.4vw, 2.85rem);
+            font-style: italic;
+            font-weight: 600;
+            line-height: 1.3;
+            max-width: 740px;
+            color: #ffffff;
+            text-shadow:
+                0 0 24px rgba(235, 137, 162, 0.45),
+                0 0 42px rgba(226, 193, 127, 0.25);
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #introLyrics.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        #introLyrics.music-tag {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-style: normal;
+            font-size: clamp(0.95rem, 2vw, 1.15rem);
+            letter-spacing: 0.28em;
+            text-transform: uppercase;
+            color: #f3d28c;
+        }
+        .intro-tap-prompt {
+            display: none;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            background: rgba(255, 246, 244, 0.12);
+            border: 1px solid rgba(243, 210, 140, 0.55);
+            color: #fff3d6;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 0 24px rgba(235, 137, 162, 0.3);
+        }
+        .intro-tap-prompt.show {
+            display: inline-flex;
         }
 
         /* =========================================================
@@ -664,7 +881,7 @@
         @keyframes spinSlow { to { transform: rotate(360deg); } }
         .music-meta { min-width: 0; flex: 1; }
         .music-title { font-size: 0.84rem; font-weight: 700; color: var(--accent-burgundy); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-        .music-artist { font-size: 0.72rem; color: var(--text-muted); }
+        .music-artist { font-size: 0.72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
         .music-controls { display: flex; align-items: center; gap: 6px; }
         .music-vol { width: 58px; accent-color: var(--accent-burgundy); cursor: pointer; }
         .music-play-hint {
@@ -1096,10 +1313,6 @@
             flex: 1; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--border-strong);
             background: var(--bg-paper); outline: none; font-size: 0.92rem;
         }
-        .chat-auth-box {
-            margin: 14px 20px; padding: 14px 16px; border-radius: 14px;
-            background: var(--accent-blush); border: 1px solid var(--border-strong); font-size: 0.84rem;
-        }
 
         /* Puzzle */
         .puzzle-wrap { max-width: 560px; margin: 0 auto; text-align: center; }
@@ -1209,7 +1422,7 @@
                     <div class="countdown-lbl">Seconds</div>
                 </div>
             </div>
-            <p class="coming-soon-target">Unlocking on <strong>2026/12/18 18:00</strong></p>
+            <p class="coming-soon-target">Unlocking on <strong>2023/12/18 18:00</strong></p>
         </div>
     </div>
 
@@ -1257,7 +1470,44 @@
     </div>
 
     <!-- =========================================================
-         MAIN WEBSITE WRAPPER (HIDDEN UNTIL UNLOCKED)
+         FULLSCREEN MUSIC INTRODUCTION WRAPPER (AFTER PASSWORD)
+         ========================================================= -->
+    <div id="musicIntroWrapper" role="dialog" aria-modal="true" aria-label="Music Introduction — Carry You">
+        <div class="intro-aurora" aria-hidden="true"></div>
+        <div class="intro-content">
+            <div class="intro-banner">
+                <span class="intro-eyebrow">🎧 Opening Soundtrack</span>
+                <h1 id="introSongTitle">Carry You</h1>
+                <p id="introArtist">Martin Garrix &amp; Third Party</p>
+                <div class="intro-visualizer" aria-hidden="true">
+                    <span class="intro-wave-bar" style="--i:0;"></span>
+                    <span class="intro-wave-bar" style="--i:1;"></span>
+                    <span class="intro-wave-bar" style="--i:2;"></span>
+                    <span class="intro-wave-bar" style="--i:3;"></span>
+                    <span class="intro-wave-bar" style="--i:4;"></span>
+                    <span class="intro-wave-bar" style="--i:5;"></span>
+                    <span class="intro-wave-bar" style="--i:6;"></span>
+                    <span class="intro-wave-bar" style="--i:7;"></span>
+                    <span class="intro-wave-bar" style="--i:8;"></span>
+                    <span class="intro-wave-bar" style="--i:9;"></span>
+                    <span class="intro-wave-bar" style="--i:10;"></span>
+                    <span class="intro-wave-bar" style="--i:11;"></span>
+                    <span class="intro-wave-bar" style="--i:12;"></span>
+                </div>
+            </div>
+
+            <div class="intro-lyrics-stage" aria-live="polite">
+                <p id="introLyrics"></p>
+            </div>
+
+            <button id="introTapPrompt" type="button" class="intro-tap-prompt">
+                🎵 Tap to enable music
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MAIN WEBSITE WRAPPER (HIDDEN UNTIL INTRO FINISHES)
          ========================================================= -->
     <div id="appWrapper">
         <div id="nightStars" aria-hidden="true"></div>
@@ -1660,25 +1910,25 @@
         <footer>
             <p class="closing-line">Forever belongs to Sanuka &amp; Pabasara. ❤️</p>
             <p style="font-size:0.86rem; color:var(--text-muted); margin-bottom:18px;">
-          This page is end here.But our story does not end
+                This page is end here.But our story does not end
             </p>
             <button class="btn btn-soft btn-sm" onclick="window.scrollTo({top:0, behavior:'smooth'})">Back to Top</button>
         </footer>
 
-        <!-- Persistent Floating Music Player -->
-        <div id="musicPlayHint" class="music-play-hint">🎵 Tap to play Live Again</div>
+        <!-- Persistent Floating Music Player (Single Shared Audio System) -->
+        <div id="musicPlayHint" class="music-play-hint">🎵 Tap to play music</div>
         <div class="music-player" role="region" aria-label="Background music player">
             <div id="musicDisc" class="music-disc">🎵</div>
             <div class="music-meta">
-                <div class="music-title">Live Again</div>
-                <div class="music-artist">HALO</div>
+                <div id="playerSongTitle" class="music-title">Carry You</div>
+                <div id="playerArtistName" class="music-artist">Martin Garrix &amp; Third Party</div>
             </div>
             <div class="music-controls">
                 <button id="musicToggle" class="icon-pill" style="padding:6px 10px;" aria-label="Play or pause">Play</button>
                 <input id="musicVol" type="range" min="0" max="1" step="0.05" value="0.6" class="music-vol" aria-label="Volume">
             </div>
         </div>
-        <audio id="bgMusic" src="imagesU/music1.mp3" loop preload="auto"></audio>
+        <audio id="bgMusic" src="imagesU/music1.mp3" preload="auto"></audio>
 
         <button id="backToTop" aria-label="Back to top">&uarr;</button>
 
@@ -1742,7 +1992,7 @@
     </div>
 
     <!-- =========================================================
-         CORE SCRAPBOOK SCRIPT (PRESERVED + TIMED OVERLAY + WISH SKY)
+         CORE SCRAPBOOK SCRIPT + COORDINATED AUDIO SYSTEM
          ========================================================= -->
     <script>
         const scrapbookData = {
@@ -1851,7 +2101,7 @@
                 { icon: "🇳🇱", text: "Living in a European country together, especially the Netherlands." },
                 { icon: "👶", text: "Having a cute little boy and a cute little girl." },
                 { icon: "🎧", text: "Hosting my own DJ event at Amsterdam Dance Event (ADE)." },
-                { icon: "🏡", text: "Living a free and happy life with our family." },
+                { id: "🏡", text: "Living a free and happy life with our family." },
                 { icon: "💻", text: "Creating our own startup / software solutions company." },
                 { icon: "✈️", text: "Travelling the world together." },
                 { icon: "💍", text: "Our Wedding." },
@@ -2023,28 +2273,297 @@
             }, 60000);
         }
 
-        /* Password Gate & Music */
+        /* =========================================================
+           COORDINATED AUDIO SYSTEM (INTRO + LYRICS + PLAYLIST)
+           ========================================================= */
         const bgMusic = document.getElementById("bgMusic");
         const musicToggle = document.getElementById("musicToggle");
         const musicDisc = document.getElementById("musicDisc");
         const musicPlayHint = document.getElementById("musicPlayHint");
         const musicVol = document.getElementById("musicVol");
+        const playerSongTitle = document.getElementById("playerSongTitle");
+        const playerArtistName = document.getElementById("playerArtistName");
 
-        function tryStartMusic() {
-            bgMusic.volume = parseFloat(musicVol.value || 0.6);
-            bgMusic.play().then(() => {
-                musicToggle.textContent = "Pause"; musicDisc.classList.add("spinning"); musicPlayHint.classList.remove("show");
-            }).catch(() => {
-                musicToggle.textContent = "Play"; musicDisc.classList.remove("spinning"); musicPlayHint.classList.add("show");
+        const musicIntroWrapper = document.getElementById("musicIntroWrapper");
+        const introSongTitle = document.getElementById("introSongTitle");
+        const introArtist = document.getElementById("introArtist");
+        const introLyricsEl = document.getElementById("introLyrics");
+        const introTapPrompt = document.getElementById("introTapPrompt");
+
+        const INTRO_HIDE_SECONDS = 69; // 1:09 — visual wrapper dismissal only
+
+        const CARRY_YOU_LYRICS = [
+            { time: 9, text: "We're never going home, we're wild and living on the go. You know that there" },
+            { time: 18, text: "is no rest for the wicked. I will show you if you come with" },
+            { time: 26, text: "me. Make you feel like it's a dream, imagine that's like heaven." },
+            { time: 37, text: "For I can lead the way, let me ease your" },
+            { time: 45, text: "pain. When the whole world is against you, I will carry you, carry you my" },
+            { time: 55, text: "way through the darkness, days when the whole world is against you, I will carry you, carry you..." },
+            { time: 64, text: "You, I will carry you..." },
+            { time: 69, text: "[Music]", isMusic: true },
+            { time: 82, text: "[Music]", isMusic: true },
+            { time: 92, text: "[Music]", isMusic: true },
+            { time: 98, text: "Carry you..." },
+            { time: 100, text: "[Music]", isMusic: true },
+            { time: 103, text: "Time will never heal your scars. Might be hard to fix a broken heart, but I can" },
+            { time: 112, text: "make you forget for a moment..." },
+            { time: 121, text: "Make it count. Hold on, hold on to the past, and we could light up the sky of" },
+            { time: 131, text: "tomorrow. I can lead the way, let me ease your" },
+            { time: 140, text: "pain. When the whole world is against you, I will carry" },
+            { time: 146, text: "you, carry you with me through the darkest" },
+            { time: 155, text: "days. When the whole world is against you, I will carry you, carry you with" },
+            { time: 166, text: "me..." },
+            { time: 174, text: "Carry you, carry you with me, carry you with me." },
+            { time: 179, text: "[Music]", isMusic: true },
+            { time: 192, text: "Carry you away through the" },
+            { time: 200, text: "darkness. When the whole world is against you, I will carry you, carry you with me." },
+            { time: 210, text: "[Music]", isMusic: true },
+            { time: 215, text: "Hey!" }
+        ];
+
+        const BACKGROUND_PLAYLIST = [
+            { title: "This Dream of You", artist: "Martin Garrix", src: "imagesU/music2.mp3" },
+            { title: "Live Again", artist: "HALO", src: "imagesU/music3.mp3" },
+            { title: "Starlight", artist: "Martin Garrix & DubVision", src: "imagesU/music1.mp3" }
+        ];
+
+        const audioState = {
+            mode: "idle", // "idle" | "intro" | "playlist"
+            playlistIndex: 0,
+            introHidden: false,
+            introHiding: false,
+            introSongCompleted: false,
+            activeLyricIndex: -1,
+            lyricFadeTimer: null,
+            introHideTimer: null
+        };
+
+        function updateMusicPlayerUI() {
+            const isPlaying = !bgMusic.paused && !bgMusic.ended;
+            musicToggle.textContent = isPlaying ? "Pause" : "Play";
+            musicDisc.classList.toggle("spinning", isPlaying);
+            musicIntroWrapper.classList.toggle("paused", !isPlaying);
+
+            if (audioState.mode === "intro") {
+                playerSongTitle.textContent = "Carry You";
+                playerArtistName.textContent = "Martin Garrix & Third Party";
+            } else {
+                const track = BACKGROUND_PLAYLIST[audioState.playlistIndex] || BACKGROUND_PLAYLIST[0];
+                playerSongTitle.textContent = track.title;
+                playerArtistName.textContent = track.artist;
+            }
+        }
+
+        function setIntroLyricDisplay(entry) {
+            clearTimeout(audioState.lyricFadeTimer);
+            if (!entry) {
+                introLyricsEl.classList.remove("visible", "music-tag");
+                audioState.lyricFadeTimer = setTimeout(() => {
+                    if (audioState.activeLyricIndex === -1) introLyricsEl.textContent = "";
+                }, 420);
+                return;
+            }
+            introLyricsEl.classList.remove("visible");
+            audioState.lyricFadeTimer = setTimeout(() => {
+                introLyricsEl.textContent = entry.text;
+                introLyricsEl.classList.toggle("music-tag", !!entry.isMusic);
+                void introLyricsEl.offsetWidth;
+                introLyricsEl.classList.add("visible");
+            }, 180);
+        }
+
+        function hideMusicIntroduction() {
+            if (audioState.introHidden || audioState.introHiding) return;
+            audioState.introHiding = true;
+
+            clearTimeout(audioState.lyricFadeTimer);
+            clearTimeout(audioState.introHideTimer);
+
+            audioState.activeLyricIndex = -1;
+            introLyricsEl.classList.remove("visible", "music-tag");
+            musicIntroWrapper.classList.add("fading-out");
+
+            // Visual dismissal only — never touches bgMusic playback, src, currentTime, or playlist
+            audioState.introHideTimer = setTimeout(() => {
+                audioState.introHidden = true;
+                audioState.introHiding = false;
+
+                musicIntroWrapper.classList.remove("active", "fading-out");
+                document.body.classList.remove("locked", "intro-active");
+                applyTheme("night");
+
+                const appWrapper = document.getElementById("appWrapper");
+                if (appWrapper) {
+                    appWrapper.style.display = "";
+                    appWrapper.style.visibility = "";
+                    appWrapper.style.opacity = "";
+                }
+
+                window.dispatchEvent(new Event("resize"));
+            }, 1150);
+        }
+
+        function handleIntroSongEnded() {
+            if (audioState.introSongCompleted) return;
+            audioState.introSongCompleted = true;
+            hideMusicIntroduction();
+            startBackgroundPlaylist();
+        }
+
+        function updateSynchronizedLyrics() {
+            if (audioState.mode !== "intro" || audioState.introSongCompleted) return;
+
+            const currentTime = Number(bgMusic.currentTime) || 0;
+
+            // At 1:09 (69s), hide only the visual intro wrapper while audio keeps playing
+            if (currentTime >= INTRO_HIDE_SECONDS && !audioState.introHidden && !audioState.introHiding) {
+                hideMusicIntroduction();
+            }
+
+            if (audioState.introHidden || audioState.introHiding) return;
+
+            let matchedIndex = -1;
+            for (let i = 0; i < CARRY_YOU_LYRICS.length; i++) {
+                const entry = CARRY_YOU_LYRICS[i];
+                if (currentTime >= entry.time) matchedIndex = i;
+                else break;
+            }
+
+            if (matchedIndex !== audioState.activeLyricIndex) {
+                audioState.activeLyricIndex = matchedIndex;
+                setIntroLyricDisplay(matchedIndex >= 0 ? CARRY_YOU_LYRICS[matchedIndex] : null);
+            }
+        }
+
+        function attemptAudioPlay(onFail) {
+            bgMusic.volume = Math.max(0, Math.min(1, parseFloat(musicVol.value || "0.6")));
+            try {
+                const playPromise = bgMusic.play();
+                if (playPromise && typeof playPromise.then === "function") {
+                    playPromise.then(() => {
+                        musicPlayHint.classList.remove("show");
+                        introTapPrompt.classList.remove("show");
+                        updateMusicPlayerUI();
+                    }).catch((err) => {
+                        console.warn("Audio playback deferred:", err);
+                        updateMusicPlayerUI();
+                        if (typeof onFail === "function") onFail();
+                    });
+                }
+            } catch (err) {
+                console.warn("Audio play error:", err);
+                updateMusicPlayerUI();
+                if (typeof onFail === "function") onFail();
+            }
+        }
+
+        function startMusicIntroduction() {
+            if (audioState.mode === "intro" && !audioState.introSongCompleted) return;
+
+            audioState.mode = "intro";
+            audioState.introHidden = false;
+            audioState.introHiding = false;
+            audioState.introSongCompleted = false;
+            audioState.activeLyricIndex = -1;
+
+            introSongTitle.textContent = "Carry You";
+            introArtist.textContent = "Martin Garrix & Third Party";
+            introLyricsEl.textContent = "";
+            introLyricsEl.classList.remove("visible", "music-tag");
+            introTapPrompt.classList.remove("show");
+
+            applyTheme("night");
+            document.body.classList.add("locked", "intro-active");
+            musicIntroWrapper.classList.remove("fading-out");
+            musicIntroWrapper.classList.add("active");
+
+            // Single shared audio element configured for Carry You intro (no loop)
+            bgMusic.pause();
+            bgMusic.loop = false;
+            bgMusic.src = "imagesU/music1.mp3";
+            try { bgMusic.currentTime = 0; } catch (_) {}
+            bgMusic.load();
+
+            updateMusicPlayerUI();
+            updateSynchronizedLyrics();
+
+            attemptAudioPlay(() => {
+                introTapPrompt.classList.add("show");
+                showToast("Tap to enable music");
             });
         }
-        musicToggle.addEventListener("click", () => {
-            if (bgMusic.paused) tryStartMusic();
-            else { bgMusic.pause(); musicToggle.textContent = "Play"; musicDisc.classList.remove("spinning"); }
-        });
-        musicPlayHint.addEventListener("click", tryStartMusic);
-        musicVol.addEventListener("input", () => { bgMusic.volume = parseFloat(musicVol.value); });
 
+        function playPlaylistTrack(index) {
+            const total = BACKGROUND_PLAYLIST.length;
+            audioState.playlistIndex = ((index % total) + total) % total;
+            audioState.mode = "playlist";
+
+            const track = BACKGROUND_PLAYLIST[audioState.playlistIndex];
+            bgMusic.pause();
+            bgMusic.loop = false;
+            bgMusic.src = track.src;
+            try { bgMusic.currentTime = 0; } catch (_) {}
+            bgMusic.load();
+
+            updateMusicPlayerUI();
+            attemptAudioPlay(() => {
+                musicPlayHint.textContent = `🎵 Tap to play ${track.title}`;
+                musicPlayHint.classList.add("show");
+            });
+        }
+
+        function startBackgroundPlaylist() {
+            playPlaylistTrack(0);
+        }
+
+        function toggleBackgroundMusic() {
+            if (bgMusic.paused) {
+                attemptAudioPlay(() => {
+                    if (audioState.mode === "intro" && !audioState.introHidden) introTapPrompt.classList.add("show");
+                    else musicPlayHint.classList.add("show");
+                });
+            } else {
+                bgMusic.pause();
+                updateMusicPlayerUI();
+            }
+        }
+
+        // Single coordinated listeners on #bgMusic
+        bgMusic.addEventListener("timeupdate", () => {
+            if (audioState.mode === "intro") updateSynchronizedLyrics();
+        });
+        bgMusic.addEventListener("seeked", () => {
+            if (audioState.mode === "intro") updateSynchronizedLyrics();
+        });
+        bgMusic.addEventListener("play", updateMusicPlayerUI);
+        bgMusic.addEventListener("pause", updateMusicPlayerUI);
+        bgMusic.addEventListener("ended", () => {
+            if (audioState.mode === "intro") {
+                handleIntroSongEnded();
+            } else if (audioState.mode === "playlist") {
+                playPlaylistTrack(audioState.playlistIndex + 1);
+            }
+        });
+        bgMusic.addEventListener("error", () => {
+            updateMusicPlayerUI();
+            if (audioState.mode === "intro" && !audioState.introHidden) {
+                introTapPrompt.classList.add("show");
+                showToast("Audio loading issue — tap to retry.");
+            } else {
+                musicPlayHint.classList.add("show");
+            }
+        });
+
+        introTapPrompt.addEventListener("click", () => {
+            attemptAudioPlay(() => showToast("Tap again to enable music"));
+        });
+        musicToggle.addEventListener("click", toggleBackgroundMusic);
+        musicPlayHint.addEventListener("click", toggleBackgroundMusic);
+        musicVol.addEventListener("input", () => {
+            bgMusic.volume = Math.max(0, Math.min(1, parseFloat(musicVol.value || "0.6")));
+        });
+
+        /* Password Gate (Five-Stage Memory Journey) */
         function initGate() {
             const gate = document.getElementById("gateScreen");
             const card = document.getElementById("journeyCard");
@@ -2059,7 +2578,6 @@
             const hintText = document.getElementById("journeyHintText");
             const actionsBox = document.getElementById("journeyActions");
 
-            // Five stages in strict order; future questions are only rendered when reached.
             const stages = [
                 {
                     label: "The Beginning",
@@ -2067,7 +2585,7 @@
                     hint: "Think about the day our conversations first began.",
                     type: "date",
                     initialMonth: new Date(2026, 4, 1),
-                    expected: { year: 2026, month: 4, day: 12 }, // May 12, 2026 (0-indexed month)
+                    expected: { year: 2026, month: 4, day: 12 },
                     successMsg: "That day started everything. ✨"
                 },
                 {
@@ -2103,121 +2621,69 @@
                     hint: "Remember that special day in August when our feelings changed.",
                     type: "date",
                     initialMonth: new Date(2026, 7, 1),
-                    expected: { year: 2026, month: 7, day: 26 }, // August 26, 2026
+                    expected: { year: 2026, month: 7, day: 26 },
                     successMsg: "Every star in our sky remembers that night. 🌟"
                 }
             ];
 
             let currentStage = 0;
             let highestUnlocked = 0;
-            const answers = {
-                0: null,
-                1: "",
-                2: "",
-                3: "",
-                4: null
-            };
+            const answers = { 0: null, 1: "", 2: "", 3: "", 4: null };
             const viewMonths = stages.map(s => s.type === "date" ? new Date(s.initialMonth.getTime()) : null);
 
             function normalizeText(val) {
                 return String(val || "").trim().toLowerCase().replace(/\s+/g, " ");
             }
-
             function isDateMatch(picked, expected) {
                 if (!picked || typeof picked !== "object") return false;
                 const d = new Date(picked.year, picked.month, picked.day);
-                return (
-                    d.getFullYear() === expected.year &&
-                    d.getMonth() === expected.month &&
-                    d.getDate() === expected.day
-                );
+                return d.getFullYear() === expected.year && d.getMonth() === expected.month && d.getDate() === expected.day;
             }
-
             function setFeedback(msg, kind) {
                 feedback.textContent = msg || "";
                 feedback.className = "journey-feedback" + (kind ? ` ${kind}` : "");
             }
 
             function renderCalendarStage(stageIndex) {
-                const stage = stages[stageIndex];
                 const view = viewMonths[stageIndex];
-                const year = view.getFullYear();
-                const month = view.getMonth();
+                const year = view.getFullYear(), month = view.getMonth();
                 const firstDay = new Date(year, month, 1).getDay();
                 const daysInMonth = new Date(year, month + 1, 0).getDate();
                 const picked = answers[stageIndex];
 
-                const wrap = document.createElement("div");
-                wrap.className = "journey-calendar";
+                const wrap = document.createElement("div"); wrap.className = "journey-calendar";
+                const nav = document.createElement("div"); nav.className = "journey-cal-nav";
 
-                const nav = document.createElement("div");
-                nav.className = "journey-cal-nav";
+                const prevBtn = document.createElement("button"); prevBtn.type = "button"; prevBtn.className = "journey-cal-btn"; prevBtn.textContent = "←";
+                prevBtn.addEventListener("click", () => { viewMonths[stageIndex] = new Date(year, month - 1, 1); renderStage(); });
 
-                const prevBtn = document.createElement("button");
-                prevBtn.type = "button";
-                prevBtn.className = "journey-cal-btn";
-                prevBtn.textContent = "←";
-                prevBtn.addEventListener("click", () => {
-                    viewMonths[stageIndex] = new Date(year, month - 1, 1);
-                    renderStage();
-                });
-
-                const title = document.createElement("div");
-                title.className = "journey-cal-month";
+                const title = document.createElement("div"); title.className = "journey-cal-month";
                 title.textContent = view.toLocaleString("default", { month: "long", year: "numeric" });
 
-                const nextBtn = document.createElement("button");
-                nextBtn.type = "button";
-                nextBtn.className = "journey-cal-btn";
-                nextBtn.textContent = "→";
-                nextBtn.addEventListener("click", () => {
-                    viewMonths[stageIndex] = new Date(year, month + 1, 1);
-                    renderStage();
-                });
+                const nextBtn = document.createElement("button"); nextBtn.type = "button"; nextBtn.className = "journey-cal-btn"; nextBtn.textContent = "→";
+                nextBtn.addEventListener("click", () => { viewMonths[stageIndex] = new Date(year, month + 1, 1); renderStage(); });
 
-                nav.appendChild(prevBtn);
-                nav.appendChild(title);
-                nav.appendChild(nextBtn);
-                wrap.appendChild(nav);
+                nav.appendChild(prevBtn); nav.appendChild(title); nav.appendChild(nextBtn); wrap.appendChild(nav);
 
-                const weekdays = document.createElement("div");
-                weekdays.className = "journey-cal-weekdays";
+                const weekdays = document.createElement("div"); weekdays.className = "journey-cal-weekdays";
                 ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].forEach(d => {
-                    const el = document.createElement("div");
-                    el.textContent = d;
-                    weekdays.appendChild(el);
+                    const el = document.createElement("div"); el.textContent = d; weekdays.appendChild(el);
                 });
                 wrap.appendChild(weekdays);
 
-                const daysGrid = document.createElement("div");
-                daysGrid.className = "journey-cal-days";
-
+                const daysGrid = document.createElement("div"); daysGrid.className = "journey-cal-days";
                 for (let i = 0; i < firstDay; i++) {
-                    const empty = document.createElement("div");
-                    empty.className = "journey-cal-day empty";
-                    daysGrid.appendChild(empty);
+                    const empty = document.createElement("div"); empty.className = "journey-cal-day empty"; daysGrid.appendChild(empty);
                 }
-
                 for (let day = 1; day <= daysInMonth; day++) {
-                    const btn = document.createElement("button");
-                    btn.type = "button";
-                    btn.className = "journey-cal-day";
-                    btn.textContent = String(day);
-                    if (picked && picked.year === year && picked.month === month && picked.day === day) {
-                        btn.classList.add("selected");
-                    }
-                    btn.addEventListener("click", () => {
-                        answers[stageIndex] = { year, month, day };
-                        setFeedback("", "");
-                        renderStage();
-                    });
+                    const btn = document.createElement("button"); btn.type = "button"; btn.className = "journey-cal-day"; btn.textContent = String(day);
+                    if (picked && picked.year === year && picked.month === month && picked.day === day) btn.classList.add("selected");
+                    btn.addEventListener("click", () => { answers[stageIndex] = { year, month, day }; setFeedback("", ""); renderStage(); });
                     daysGrid.appendChild(btn);
                 }
-
                 wrap.appendChild(daysGrid);
 
-                const selLabel = document.createElement("div");
-                selLabel.className = "journey-selected-label";
+                const selLabel = document.createElement("div"); selLabel.className = "journey-selected-label";
                 if (picked) {
                     const d = new Date(picked.year, picked.month, picked.day);
                     selLabel.textContent = `Selected: ${d.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })}`;
@@ -2225,7 +2691,6 @@
                     selLabel.textContent = "Tap a date on the calendar to choose.";
                 }
                 wrap.appendChild(selLabel);
-
                 return wrap;
             }
 
@@ -2243,30 +2708,18 @@
                 });
 
                 host.innerHTML = "";
-                const qEl = document.createElement("h2");
-                qEl.className = "journey-question";
-                qEl.textContent = stage.question;
+                const qEl = document.createElement("h2"); qEl.className = "journey-question"; qEl.textContent = stage.question;
                 host.appendChild(qEl);
 
                 if (stage.type === "date") {
                     host.appendChild(renderCalendarStage(currentStage));
                 } else {
                     const input = document.createElement("input");
-                    input.type = "text";
-                    input.className = "journey-text-input";
+                    input.type = "text"; input.className = "journey-text-input";
                     input.placeholder = stage.placeholder || "Type your answer...";
-                    input.autocomplete = "off";
-                    input.value = answers[currentStage] || "";
-                    input.addEventListener("input", (e) => {
-                        answers[currentStage] = e.target.value;
-                        setFeedback("", "");
-                    });
-                    input.addEventListener("keydown", (e) => {
-                        if (e.key === "Enter") {
-                            e.preventDefault();
-                            handleSubmit();
-                        }
-                    });
+                    input.autocomplete = "off"; input.value = answers[currentStage] || "";
+                    input.addEventListener("input", (e) => { answers[currentStage] = e.target.value; setFeedback("", ""); });
+                    input.addEventListener("keydown", (e) => { if (e.key === "Enter") { e.preventDefault(); handleSubmit(); } });
                     host.appendChild(input);
                     setTimeout(() => input.focus(), 40);
                 }
@@ -2294,17 +2747,18 @@
                         <h2 class="journey-question" style="font-size:clamp(1.8rem,4.5vw,2.4rem);">
                             You remembered every little detail. ❤️
                         </h2>
-                        <p class="gate-sub" style="margin-bottom:0;">Opening Our Space for you...</p>
+                        <p class="gate-sub" style="margin-bottom:0;">Entering our opening soundtrack...</p>
                     </div>
                 `;
-                startRain("hearts", 4500);
+                startRain("hearts", 3200);
+
+                // Start Carry You music introduction immediately from the password-submit interaction
+                startMusicIntroduction();
+
                 setTimeout(() => {
-                    document.body.classList.remove("locked");
                     gate.classList.add("unlocking");
-                    tryStartMusic();
-                    window.dispatchEvent(new Event("resize"));
                     setTimeout(() => gate.remove(), 880);
-                }, 1450);
+                }, 900);
             }
 
             function handleSubmit() {
@@ -2321,13 +2775,9 @@
                 }
 
                 const stage = stages[currentStage];
-                let isCorrect = false;
-
-                if (stage.type === "date") {
-                    isCorrect = isDateMatch(answers[currentStage], stage.expected);
-                } else {
-                    isCorrect = normalizeText(answers[currentStage]) === stage.expectedText;
-                }
+                const isCorrect = stage.type === "date"
+                    ? isDateMatch(answers[currentStage], stage.expected)
+                    : normalizeText(answers[currentStage]) === stage.expectedText;
 
                 if (!isCorrect) {
                     setFeedback(
@@ -2719,16 +3169,8 @@
            ANIMATED WISH SKY CANVAS ENGINE (60fps + LAUNCH + SPARKLES)
            ========================================================= */
         const wishSky = {
-            canvas: null,
-            ctx: null,
-            stars: [],
-            particles: [],
-            shootingStar: null,
-            launchingStar: null,
-            selectedStarId: null,
-            bursts: [],
-            rafId: null,
-            lastShootAt: 0,
+            canvas: null, ctx: null, stars: [], particles: [], shootingStar: null,
+            launchingStar: null, selectedStarId: null, bursts: [], rafId: null, lastShootAt: 0,
 
             init() {
                 this.canvas = document.getElementById("wishSkyCanvas");
@@ -2745,31 +3187,22 @@
                     this.draw(performance.now());
                 }
             },
-
             resize() {
                 const wrap = this.canvas.parentElement;
                 if (!wrap) return;
                 const dpr = Math.min(window.devicePixelRatio || 1, 2);
-                const w = wrap.clientWidth;
-                const h = wrap.clientHeight;
-                this.canvas.width = Math.floor(w * dpr);
-                this.canvas.height = Math.floor(h * dpr);
+                const w = wrap.clientWidth, h = wrap.clientHeight;
+                this.canvas.width = Math.floor(w * dpr); this.canvas.height = Math.floor(h * dpr);
                 this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-                this.width = w;
-                this.height = h;
+                this.width = w; this.height = h;
             },
-
             seedAmbientParticles() {
                 this.particles = Array.from({ length: 130 }, () => ({
-                    x: Math.random(),
-                    y: Math.random() * 0.85,
-                    r: Math.random() * 1.6 + 0.4,
-                    phase: Math.random() * Math.PI * 2,
-                    speed: Math.random() * 0.02 + 0.008,
+                    x: Math.random(), y: Math.random() * 0.85, r: Math.random() * 1.6 + 0.4,
+                    phase: Math.random() * Math.PI * 2, speed: Math.random() * 0.02 + 0.008,
                     drift: (Math.random() - 0.5) * 0.0004
                 }));
             },
-
             setWishes(wishes) {
                 this.stars = (wishes || []).map((w) => ({
                     ...w,
@@ -2777,57 +3210,39 @@
                     y: typeof w.starPositionY === "number" ? w.starPositionY : Math.random() * 0.52 + 0.08,
                     size: typeof w.starSize === "number" ? w.starSize : 5,
                     color: w.starColor || "#f9e09b",
-                    phase: Math.random() * Math.PI * 2,
-                    hover: false
+                    phase: Math.random() * Math.PI * 2, hover: false
                 }));
                 document.getElementById("wishCountLabel").textContent = String(this.stars.length);
             },
-
             launchWishAnimation(wishObj, onSettled) {
-                const startX = this.width * 0.5;
-                const startY = this.height * 0.84;
-                const targetX = this.width * (wishObj.starPositionX ?? 0.5);
-                const targetY = this.height * (wishObj.starPositionY ?? 0.25);
                 this.launchingStar = {
-                    startX, startY, targetX, targetY,
-                    progress: 0,
-                    color: wishObj.starColor || "#ffe599",
-                    onSettled
+                    startX: this.width * 0.5, startY: this.height * 0.84,
+                    targetX: this.width * (wishObj.starPositionX ?? 0.5),
+                    targetY: this.height * (wishObj.starPositionY ?? 0.25),
+                    progress: 0, color: wishObj.starColor || "#ffe599", onSettled
                 };
             },
-
             spawnBurst(x, y, color = "#ffe599") {
                 for (let i = 0; i < 24; i++) {
                     const angle = (Math.PI * 2 * i) / 24 + Math.random() * 0.2;
                     const speed = Math.random() * 2.4 + 0.8;
-                    this.bursts.push({
-                        x, y,
-                        vx: Math.cos(angle) * speed,
-                        vy: Math.sin(angle) * speed,
-                        life: 1,
-                        color
-                    });
+                    this.bursts.push({ x, y, vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed, life: 1, color });
                 }
             },
-
             handleMouseMove(e) {
                 const rect = this.canvas.getBoundingClientRect();
-                const mx = e.clientX - rect.left;
-                const my = e.clientY - rect.top;
+                const mx = e.clientX - rect.left, my = e.clientY - rect.top;
                 let hit = false;
                 for (const s of this.stars) {
-                    const sx = s.x * this.width, sy = s.y * this.height;
-                    const dist = Math.hypot(mx - sx, my - sy);
+                    const dist = Math.hypot(mx - s.x * this.width, my - s.y * this.height);
                     s.hover = dist < Math.max(16, s.size * 3.2);
                     if (s.hover) hit = true;
                 }
                 this.canvas.style.cursor = hit ? "pointer" : "default";
             },
-
             handleCanvasClick(e) {
                 const rect = this.canvas.getBoundingClientRect();
-                const mx = e.clientX - rect.left;
-                const my = e.clientY - rect.top;
+                const mx = e.clientX - rect.left, my = e.clientY - rect.top;
                 for (const s of this.stars) {
                     const sx = s.x * this.width, sy = s.y * this.height;
                     if (Math.hypot(mx - sx, my - sy) < Math.max(18, s.size * 3.4)) {
@@ -2838,27 +3253,19 @@
                     }
                 }
             },
-
-            loop(now) {
-                this.draw(now);
-                this.rafId = requestAnimationFrame((t) => this.loop(t));
-            },
-
+            loop(now) { this.draw(now); this.rafId = requestAnimationFrame((t) => this.loop(t)); },
             draw(now) {
                 const ctx = this.ctx;
                 if (!ctx || !this.width) return;
                 ctx.clearRect(0, 0, this.width, this.height);
 
-                // Glowing moon
                 const moonX = this.width * 0.84, moonY = this.height * 0.2;
                 const moonGrad = ctx.createRadialGradient(moonX, moonY, 8, moonX, moonY, 95);
                 moonGrad.addColorStop(0, "rgba(255, 244, 214, 0.96)");
                 moonGrad.addColorStop(0.32, "rgba(243, 216, 156, 0.35)");
                 moonGrad.addColorStop(1, "rgba(243, 216, 156, 0)");
-                ctx.fillStyle = moonGrad;
-                ctx.beginPath(); ctx.arc(moonX, moonY, 95, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = moonGrad; ctx.beginPath(); ctx.arc(moonX, moonY, 95, 0, Math.PI * 2); ctx.fill();
 
-                // Background twinkling dust
                 for (const p of this.particles) {
                     p.x = (p.x + p.drift + 1) % 1;
                     const alpha = 0.25 + 0.6 * (0.5 + 0.5 * Math.sin(now * 0.002 * p.speed * 50 + p.phase));
@@ -2866,71 +3273,50 @@
                     ctx.beginPath(); ctx.arc(p.x * this.width, p.y * this.height, p.r, 0, Math.PI * 2); ctx.fill();
                 }
 
-                // Occasional shooting star
                 if (!this.shootingStar && now - this.lastShootAt > 9500 && Math.random() < 0.015) {
                     this.lastShootAt = now;
-                    this.shootingStar = {
-                        x: this.width * (0.15 + Math.random() * 0.5),
-                        y: this.height * (0.06 + Math.random() * 0.2),
-                        vx: 6.5, vy: 2.3, life: 1
-                    };
+                    this.shootingStar = { x: this.width * (0.15 + Math.random() * 0.5), y: this.height * (0.06 + Math.random() * 0.2), vx: 6.5, vy: 2.3, life: 1 };
                 }
                 if (this.shootingStar) {
                     const st = this.shootingStar;
                     const grad = ctx.createLinearGradient(st.x, st.y, st.x - st.vx * 14, st.y - st.vy * 14);
-                    grad.addColorStop(0, `rgba(255, 245, 210, ${st.life})`);
-                    grad.addColorStop(1, "rgba(255, 245, 210, 0)");
+                    grad.addColorStop(0, `rgba(255, 245, 210, ${st.life})`); grad.addColorStop(1, "rgba(255, 245, 210, 0)");
                     ctx.strokeStyle = grad; ctx.lineWidth = 2.2;
                     ctx.beginPath(); ctx.moveTo(st.x, st.y); ctx.lineTo(st.x - st.vx * 14, st.y - st.vy * 14); ctx.stroke();
                     st.x += st.vx; st.y += st.vy; st.life -= 0.024;
                     if (st.life <= 0) this.shootingStar = null;
                 }
 
-                // Saved wish stars
                 for (const s of this.stars) {
                     const sx = s.x * this.width, sy = s.y * this.height;
                     const pulse = 0.72 + 0.35 * Math.sin(now * 0.003 + s.phase);
-                    const isSelected = s.wishId === this.selectedStarId;
-                    const radius = s.size * (s.hover || isSelected ? 1.55 : pulse);
-
+                    const radius = s.size * (s.hover || s.wishId === this.selectedStarId ? 1.55 : pulse);
                     const glow = ctx.createRadialGradient(sx, sy, 1, sx, sy, radius * 3.8);
-                    glow.addColorStop(0, s.color);
-                    glow.addColorStop(1, "rgba(255, 229, 153, 0)");
-                    ctx.fillStyle = glow;
-                    ctx.beginPath(); ctx.arc(sx, sy, radius * 3.8, 0, Math.PI * 2); ctx.fill();
-
-                    ctx.fillStyle = "#fffdf5";
-                    ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.6, radius * 0.65), 0, Math.PI * 2); ctx.fill();
+                    glow.addColorStop(0, s.color); glow.addColorStop(1, "rgba(255, 229, 153, 0)");
+                    ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(sx, sy, radius * 3.8, 0, Math.PI * 2); ctx.fill();
+                    ctx.fillStyle = "#fffdf5"; ctx.beginPath(); ctx.arc(sx, sy, Math.max(2.6, radius * 0.65), 0, Math.PI * 2); ctx.fill();
                 }
 
-                // Launching wish star
                 if (this.launchingStar) {
                     const l = this.launchingStar;
                     l.progress = Math.min(1, l.progress + 0.022);
                     const ease = 1 - Math.pow(1 - l.progress, 3);
-                    const cx = l.startX + (l.targetX - l.startX) * ease;
-                    const cy = l.startY + (l.targetY - l.startY) * ease;
-                    ctx.fillStyle = l.color;
-                    ctx.shadowColor = l.color; ctx.shadowBlur = 22;
-                    ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill();
-                    ctx.shadowBlur = 0;
+                    const cx = l.startX + (l.targetX - l.startX) * ease, cy = l.startY + (l.targetY - l.startY) * ease;
+                    ctx.fillStyle = l.color; ctx.shadowColor = l.color; ctx.shadowBlur = 22;
+                    ctx.beginPath(); ctx.arc(cx, cy, 7, 0, Math.PI * 2); ctx.fill(); ctx.shadowBlur = 0;
                     if (l.progress >= 1) {
                         this.spawnBurst(l.targetX, l.targetY, l.color);
-                        const cb = l.onSettled;
-                        this.launchingStar = null;
+                        const cb = l.onSettled; this.launchingStar = null;
                         if (typeof cb === "function") cb();
                     }
                 }
 
-                // Sparkle bursts
                 for (let i = this.bursts.length - 1; i >= 0; i--) {
                     const b = this.bursts[i];
                     b.x += b.vx; b.y += b.vy; b.life -= 0.032;
                     if (b.life <= 0) { this.bursts.splice(i, 1); continue; }
-                    ctx.globalAlpha = Math.max(0, b.life);
-                    ctx.fillStyle = b.color;
-                    ctx.beginPath(); ctx.arc(b.x, b.y, 2.5, 0, Math.PI * 2); ctx.fill();
-                    ctx.globalAlpha = 1;
+                    ctx.globalAlpha = Math.max(0, b.life); ctx.fillStyle = b.color;
+                    ctx.beginPath(); ctx.arc(b.x, b.y, 2.5, 0, Math.PI * 2); ctx.fill(); ctx.globalAlpha = 1;
                 }
             }
         };
@@ -2943,9 +3329,7 @@
             document.getElementById("wishPopupMeta").textContent = `Wished by ${star.createdBy || "Our Space"} • ${dt}`;
             document.getElementById("wishPopup").classList.add("open");
         }
-        document.getElementById("closeWishPopupBtn").addEventListener("click", () => {
-            document.getElementById("wishPopup").classList.remove("open");
-        });
+        document.getElementById("closeWishPopupBtn").addEventListener("click", () => { document.getElementById("wishPopup").classList.remove("open"); });
         document.getElementById("wishPopupReturnBtn").addEventListener("click", () => {
             document.getElementById("wishPopup").classList.remove("open");
             const comp = document.getElementById("wishComposer");
@@ -3007,6 +3391,7 @@
             testImg.src = scrapbookData.puzzlePhoto;
             initScroll();
             updateCounters();
+            updateMusicPlayerUI();
             setInterval(updateCounters, 1000);
         };
     </script>
@@ -3016,28 +3401,12 @@
          ========================================================= -->
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import {
-            getAuth,
-            signInAnonymously
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import {
-            getFirestore,
-            collection,
-            doc,
-            setDoc,
-            deleteDoc,
-            onSnapshot,
-            query,
-            orderBy,
-            limit,
-            serverTimestamp
+            getFirestore, collection, doc, setDoc, addDoc, deleteDoc,
+            onSnapshot, query, orderBy, limit, serverTimestamp
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-        import {
-            getStorage,
-            ref,
-            uploadBytes,
-            getDownloadURL
-        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
+        import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-storage.js";
 
         const defaultFirebaseConfig = {
             apiKey: "AIzaSyA7HPBQ6MpyO1w2CMofTB8byRxVnxJodZg",
@@ -3073,7 +3442,6 @@
             if (txt) txt.textContent = label;
         }
 
-        /* Non-overlapping star coordinates */
         function pickStarPosition() {
             for (let attempt = 0; attempt < 25; attempt++) {
                 const x = 0.08 + Math.random() * 0.84;
@@ -3084,13 +3452,11 @@
             return { x: 0.08 + Math.random() * 0.84, y: 0.08 + Math.random() * 0.48 };
         }
 
-        /* Real-time Wishes Listener */
         function startWishesListener() {
             const qWishes = query(collection(db, "wishes"), orderBy("createdAt", "asc"));
             onSnapshot(qWishes, (snap) => {
                 setSyncBadge("wishSyncDot", "wishSyncText", true, "Synced Live");
-                const items = [];
-                existingStarCoords = [];
+                const items = []; existingStarCoords = [];
                 snap.forEach((d) => {
                     const data = d.data();
                     items.push({ wishId: d.id, ...data });
@@ -3105,7 +3471,6 @@
             });
         }
 
-        /* Real-time Calendar & Travel Progress Listeners */
         function startScrapbookListeners() {
             onSnapshot(collection(db, "calendarEvents"), (snap) => {
                 const events = [];
@@ -3123,7 +3488,6 @@
             }, (err) => console.warn("Travel sync error:", err));
         }
 
-        /* Send Wish to Firestore with Star Launch */
         document.getElementById("sendWishBtn").addEventListener("click", async () => {
             const input = document.getElementById("wishInput");
             const wishText = (input.value || "").trim();
@@ -3133,12 +3497,10 @@
             const colors = ["#ffe599", "#f9d6ff", "#ffd6e4", "#fff4c2", "#d8e7ff"];
             const wishId = `wish_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
             const wishPayload = {
-                wishId,
-                wishText,
+                wishId, wishText,
                 createdBy: currentIdentity || currentAuthUser?.email || "Our Space",
                 createdAt: serverTimestamp(),
-                starPositionX: pos.x,
-                starPositionY: pos.y,
+                starPositionX: pos.x, starPositionY: pos.y,
                 starSize: 4.5 + Math.random() * 2.5,
                 starColor: colors[Math.floor(Math.random() * colors.length)],
                 dateLabel: new Date().toLocaleString()
@@ -3160,19 +3522,15 @@
             }
         });
 
-        /* Identity Selection Screen Logic */
         function applyIdentityUI() {
             const idScreen = document.getElementById("identityScreen");
             const chatUI = document.getElementById("chatInterface");
             const lbl = document.getElementById("activeIdentityLabel");
             if (currentIdentity) {
-                idScreen.style.display = "none";
-                chatUI.style.display = "block";
-                lbl.textContent = currentIdentity;
-                startChatListeners();
+                idScreen.style.display = "none"; chatUI.style.display = "block";
+                lbl.textContent = currentIdentity; startChatListeners();
             } else {
-                idScreen.style.display = "block";
-                chatUI.style.display = "none";
+                idScreen.style.display = "block"; chatUI.style.display = "none";
             }
         }
         document.querySelectorAll(".profile-card[data-identity]").forEach((btn) => {
@@ -3184,12 +3542,9 @@
             });
         });
         document.getElementById("switchUserBtn").addEventListener("click", () => {
-            currentIdentity = null;
-            savePref("our_space_identity", null);
-            applyIdentityUI();
+            currentIdentity = null; savePref("our_space_identity", null); applyIdentityUI();
         });
 
-        /* Private Chat Real-Time Messages */
         function renderChatMessages() {
             const box = document.getElementById("chatMessages");
             if (!chatMessagesCache.length) {
@@ -3207,9 +3562,7 @@
                     const sep = document.createElement("div"); sep.className = "chat-date-sep"; sep.textContent = dayKey;
                     box.appendChild(sep); lastDay = dayKey;
                 }
-                const isMine = m.senderName
-                    ? m.senderName === currentIdentity
-                    : m.senderId === activeSenderId;
+                const isMine = m.senderName ? m.senderName === currentIdentity : m.senderId === activeSenderId;
                 const row = document.createElement("div"); row.className = `msg-row ${isMine ? "mine" : "theirs"}`;
                 const avatarSrc = m.senderName === "Pabasara" ? "imagesU/pabasara.jpg" : "imagesU/sanuka.jpg";
                 const timeStr = dateObj.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
@@ -3256,8 +3609,7 @@
                     const data = d.data();
                     if (data.isTyping && data.senderName && data.senderName !== currentIdentity) active.push(data.senderName);
                 });
-                const el = document.getElementById("chatTypingIndicator");
-                el.textContent = active.length ? `${active.join(", ")} is typing...` : "";
+                document.getElementById("chatTypingIndicator").textContent = active.length ? `${active.join(", ")} is typing...` : "";
             }, () => {});
         }
 
@@ -3288,12 +3640,7 @@
             const messageId = `msg_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
             try {
                 await setDoc(doc(db, "chatMessages", messageId), {
-                    messageId,
-                    senderId,
-                    senderName,
-                    messageText: text,
-                    createdAt: serverTimestamp(),
-                    messageType: "text"
+                    messageId, senderId, senderName, messageText: text, createdAt: serverTimestamp(), messageType: "text"
                 });
                 input.value = "";
             } catch (err) {
@@ -3302,15 +3649,12 @@
             }
         });
 
-        /* Expose Firebase hooks for Calendar, Travel & Voice Notes */
         window.ourSpaceFirebase = {
             async addCalendarEvent(ev) {
                 try {
                     await addDoc(collection(db, "calendarEvents"), { ...ev, createdAt: serverTimestamp() });
                     return true;
-                } catch (e) {
-                    console.error(e); showToast("Could not sync event to Firestore."); return false;
-                }
+                } catch (e) { console.error(e); showToast("Could not sync event to Firestore."); return false; }
             },
             async saveBucketItem(itemId, completed) {
                 try {
@@ -3327,21 +3671,12 @@
                         noteId, url, fileName: file.name, uploadedBy: currentIdentity || "Our Space", updatedAt: serverTimestamp()
                     }, { merge: true });
                     return url;
-                } catch (e) {
-                    console.warn("Storage upload skipped/failed:", e);
-                    return null;
-                }
+                } catch (e) { console.warn("Storage upload skipped/failed:", e); return null; }
             }
         };
 
-        signInAnonymously(auth).then((cred) => {
-            currentAuthUser = cred.user;
-        }).catch(() => {
-            // Fall back to direct Firestore listeners if anonymous auth is disabled
-        }).finally(() => {
-            applyIdentityUI();
-            startWishesListener();
-            startScrapbookListeners();
+        signInAnonymously(auth).then((cred) => { currentAuthUser = cred.user; }).catch(() => {}).finally(() => {
+            applyIdentityUI(); startWishesListener(); startScrapbookListeners();
         });
     </script>
 </body>
